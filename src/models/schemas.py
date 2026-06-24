@@ -1,22 +1,11 @@
 from pydantic import BaseModel
 from typing import Optional, List
-from datetime import datetime
 from enum import Enum
 
 
 # ============================================
 # Enums
 # ============================================
-
-class InterviewStatus(str, Enum):
-    PENDING = "pending"
-    SYSTEM_CHECK = "system_check"
-    IN_PROGRESS = "in_progress"
-    INTERRUPTED = "interrupted"
-    COMPLETED = "completed"
-    TERMINATED = "terminated"
-    DEFERRED = "deferred"
-
 
 class EventSeverity(str, Enum):
     LOW = "low"
@@ -144,15 +133,6 @@ class ProctoringEventCreate(BaseModel):
 # ============================================
 # Response Models
 # ============================================
-
-class InterviewResponse(BaseModel):
-    interview_id: int
-    status: str
-    job_role: str
-    total_questions: int
-    current_question_index: int
-    candidate_name: Optional[str] = None
-
 
 class QuestionResponse(BaseModel):
     question_index: int

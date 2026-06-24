@@ -1,9 +1,7 @@
 import os
 import json
-import uuid
 import base64
-import aiofiles
-from typing import Optional, List
+from typing import Optional
 from config import get_settings
 from providers.factory import get_voice_provider, get_llm_provider, get_stt_provider
 from services.db_service import DatabaseService
@@ -234,12 +232,6 @@ class InterviewService:
         if not answer_text:
             return {"error": "No answer received", "answer_text": ""}
 
-        # Get the last question from history to update it
-        history_rows = self.db.get_interview_questions(interview_id)
-        question_text = ""
-        if history_rows:
-            question_text = history_rows[-1].get("QuestionText", "")
-
         return {
             "answer_text": answer_text
         }
@@ -319,18 +311,6 @@ class InterviewService:
         # Return as base64 data URL instead of saving to file
         audio_b64 = base64.b64encode(audio_bytes).decode("utf-8")
         return f"data:audio/{audio_format};base64,{audio_b64}"
-
-    async def save_answer_audio(
-        self, interview_id: int, question_index: int, audio_data: bytes
-    ) -> str:
-        filename = f"answer_{interview_id}_{question_index}_{uuid.uuid4().hex[:8]}.webm"
-        filepath = os.path.join(self.settings.resolved_upload_dir, "answers", filename)
-        os.makedirs(os.path.dirname(filepath), exist_ok=True)
-
-        async with aiofiles.open(filepath, "wb") as f:
-            await f.write(audio_data)
-
-        return f"/uploads/answers/{filename}"
 
     # ============================================
     # Report

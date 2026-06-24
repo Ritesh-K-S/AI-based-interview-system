@@ -67,16 +67,8 @@ const WebSocketClient = (() => {
         send("frame", { data: frameBase64 });
     }
 
-    function sendTabSwitch(hidden) {
-        send("tab_switch", { hidden });
-    }
-
     function sendStartInterview() {
         send("start_interview");
-    }
-
-    function sendNextQuestion(previousAnswer = null) {
-        send("next_question", { previous_answer: previousAnswer });
     }
 
     function sendAudio(audioBase64, questionIndex) {
@@ -90,13 +82,9 @@ const WebSocketClient = (() => {
         }
     }
 
-    function isConnected() {
-        return ws && ws.readyState === WebSocket.OPEN;
-    }
-
     return {
-        connect, on, send, sendFrame, sendTabSwitch,
-        sendStartInterview, sendNextQuestion, sendAudio,
-        disconnect, isConnected
+        connect, on, send, sendFrame,
+        sendStartInterview, sendAudio,
+        disconnect
     };
 })();

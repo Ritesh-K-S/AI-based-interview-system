@@ -1,7 +1,6 @@
 import secrets
 import string
 from datetime import datetime, timedelta, timezone
-from typing import Optional
 from config import get_settings
 from services.db_service import DatabaseService
 from services.email_service import EmailService

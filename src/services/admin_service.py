@@ -41,9 +41,6 @@ class AdminService:
             "role": role
         }
 
-    def verify_token(self, token: str) -> Optional[dict]:
-        return self.auth.verify_admin_token(token)
-
     # ============================================
     # Job Position Management
     # ============================================

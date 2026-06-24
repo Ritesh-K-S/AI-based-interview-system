@@ -1,6 +1,6 @@
 import pyodbc
 from datetime import datetime, timezone, timedelta
-from typing import Optional, List, Any
+from typing import Optional, List
 from config import get_settings
 
 # IST offset: UTC+5:30

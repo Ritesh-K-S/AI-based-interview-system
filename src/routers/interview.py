@@ -1,8 +1,8 @@
-from fastapi import APIRouter, HTTPException, UploadFile, File, Form
+from fastapi import APIRouter, HTTPException, UploadFile, File
 from pydantic import BaseModel
 from models.schemas import (
     CandidateCreate, InterviewCreate, InterviewStart,
-    AnswerSubmit, QuestionResponse, AnswerEvaluation
+    AnswerSubmit
 )
 from services.interview_service import InterviewService
 from services.otp_service import OTPService

@@ -4,7 +4,6 @@ from pydantic_settings import BaseSettings
 from functools import lru_cache
 
 BASE_DIR = Path(__file__).resolve().parent.parent  # project root
-SRC_DIR = Path(__file__).resolve().parent           # src/ folder
 
 
 class Settings(BaseSettings):

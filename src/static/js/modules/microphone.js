@@ -110,10 +110,6 @@ const MicrophoneModule = (() => {
         _started = false;
     }
 
-    function getIsWorking() {
-        return isWorking;
-    }
-
     function cleanup() {
         stopMonitoring();
         if (audioContext) {
@@ -122,5 +118,5 @@ const MicrophoneModule = (() => {
         }
     }
 
-    return { init, startMonitoring, stopMonitoring, getIsWorking, cleanup };
+    return { init, startMonitoring, stopMonitoring, cleanup };
 })();

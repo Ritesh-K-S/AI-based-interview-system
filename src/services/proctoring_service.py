@@ -6,7 +6,6 @@ from mediapipe.tasks import python
 from mediapipe.tasks.python import vision
 from ultralytics import YOLO
 from concurrent.futures import ThreadPoolExecutor
-from typing import Tuple
 from pathlib import Path
 import httpx
 from config import get_settings
@@ -229,7 +228,3 @@ class ProctoringService:
             "brightness_ok": bool(40 < brightness < 220),
             "brightness_value": brightness
         }
-
-    def cleanup(self):
-        """Clean up resources."""
-        self.executor.shutdown(wait=False)

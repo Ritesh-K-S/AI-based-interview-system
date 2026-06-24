@@ -50,8 +50,5 @@ const TabDetectionModule = (() => {
         });
     }
 
-    function getSwitchCount() { return switchCount; }
-    function getIsHidden() { return isHidden; }
-
-    return { init, getSwitchCount, getIsHidden };
+    return { init };
 })();

@@ -43,10 +43,6 @@ const CameraModule = (() => {
         return stream;
     }
 
-    function getVideoElement() {
-        return videoElement;
-    }
-
     function captureFrame() {
         if (!videoElement || !stream) return null;
 
@@ -74,5 +70,5 @@ const CameraModule = (() => {
         }
     }
 
-    return { init, getStream, getVideoElement, captureFrame, captureFrameAsBase64, stop };
+    return { init, getStream, captureFrameAsBase64, stop };
 })();

@@ -1,4 +1,4 @@
-from fastapi import APIRouter, HTTPException, Request, Depends
+from fastapi import APIRouter, HTTPException, Request
 from models.schemas import (
     AdminLogin, AdminTokenResponse, JobPositionCreate,
     JobPositionUpdate, CandidateCreate, InterviewCreate, AdminCreate

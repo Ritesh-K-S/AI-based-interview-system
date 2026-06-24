@@ -74,20 +74,7 @@ const RecordingModule = (() => {
         });
     }
 
-    function getBlob() {
-        return recordingBlob;
-    }
-
-    function getIsRecording() {
-        return isRecording;
-    }
-
-    function getObjectUrl() {
-        if (!recordingBlob) return null;
-        return URL.createObjectURL(recordingBlob);
-    }
-
-    return { start, stop, getBlob, getIsRecording, getObjectUrl };
+    return { start, stop };
 })();
 
 /**
@@ -144,18 +131,5 @@ const AudioRecordingModule = (() => {
         });
     }
 
-    function getBlob() {
-        return recordingBlob;
-    }
-
-    function getIsRecording() {
-        return isRecording;
-    }
-
-    function getDuration() {
-        if (!startTime) return 0;
-        return Math.round((Date.now() - startTime) / 1000);
-    }
-
-    return { start, stop, getBlob, getIsRecording, getDuration };
+    return { start, stop };
 })();

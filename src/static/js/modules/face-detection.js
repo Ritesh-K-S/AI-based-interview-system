@@ -6,7 +6,6 @@
 const FaceDetectionModule = (() => {
     const API_URL = "/api/system-check/detect-face";
     let detectionInterval = null;
-    let lastResult = null;
     let detecting = false;
 
     async function loadModels() {
@@ -37,7 +36,6 @@ const FaceDetectionModule = (() => {
 
                 if (response.ok) {
                     const result = await response.json();
-                    lastResult = result;
                     if (callback) callback(result);
                 }
             } catch (err) {
@@ -85,9 +83,5 @@ const FaceDetectionModule = (() => {
         }
     }
 
-    function getLastResult() {
-        return lastResult;
-    }
-
-    return { loadModels, startDetection, stopDetection, checkBrightness, getLastResult };
+    return { loadModels, startDetection, stopDetection, checkBrightness };
 })();
