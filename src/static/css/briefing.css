@@ -1,0 +1,321 @@
+/* ============================================
+   Briefing Styles
+   ============================================ */
+
+.center-card {
+    max-width: 480px;
+    margin: min(10vh, 80px) auto 0;
+    text-align: center;
+    background: linear-gradient(180deg, rgba(17, 31, 53, 0.95) 0%, rgba(10, 21, 37, 0.98) 100%);
+    padding: 28px;
+    border-radius: 22px;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-lg);
+}
+
+.center-card h2 {
+    font-size: clamp(1.3rem, 1.2vw + 0.8rem, 1.6rem);
+    margin-bottom: 8px;
+    letter-spacing: -0.03em;
+}
+
+.center-card p {
+    color: var(--text-secondary);
+    font-size: 0.88rem;
+}
+
+.otp-input-section {
+    margin-top: 20px;
+}
+
+.otp-inputs {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+}
+
+.otp-digit {
+    width: 44px;
+    height: 52px;
+    border-radius: 14px;
+    font-size: 1.25rem;
+    font-weight: 800;
+    text-align: center;
+}
+
+#briefingContent {
+    max-width: 960px;
+    margin: 14px auto 0;
+    padding-bottom: 30px;
+}
+
+.briefing-header {
+    margin-bottom: 16px;
+    text-align: center;
+}
+
+.briefing-header h1 {
+    font-size: clamp(1.4rem, 1.5vw + 0.7rem, 2rem);
+    font-weight: 800;
+    margin-bottom: 4px;
+    letter-spacing: -0.04em;
+}
+
+.briefing-header p {
+    color: var(--text-secondary);
+    font-size: 0.88rem;
+}
+
+.briefing-body {
+    display: grid;
+    gap: 14px;
+}
+
+.briefing-page {
+    display: grid;
+    gap: 14px;
+}
+
+.briefing-section {
+    background: rgba(9, 20, 36, 0.62);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow-md);
+}
+
+.briefing-section h2 {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+    letter-spacing: -0.03em;
+}
+
+.briefing-section p {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+}
+
+.job-card {
+    background: linear-gradient(145deg, rgba(86, 194, 255, 0.14) 0%, rgba(126, 240, 196, 0.08) 100%);
+    padding: 16px 18px;
+    border-radius: 16px;
+    border: 1px solid rgba(86, 194, 255, 0.14);
+    margin-top: 10px;
+}
+
+.job-card h3 {
+    font-size: 1.05rem;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+}
+
+#jobDescription {
+    margin-bottom: 10px;
+    font-size: 0.84rem;
+}
+
+.job-meta {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.job-meta span {
+    background: rgba(7, 16, 29, 0.46);
+    padding: 5px 10px;
+    border-radius: var(--radius-pill);
+    font-size: 0.76rem;
+    border: 1px solid var(--border-color);
+}
+
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.step-card {
+    background: linear-gradient(180deg, rgba(15, 29, 49, 0.92) 0%, rgba(9, 20, 36, 0.88) 100%);
+    padding: 14px 16px;
+    border-radius: 16px;
+    border: 1px solid var(--border-color);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.step-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(86, 194, 255, 0.22);
+}
+
+.step-card h4 {
+    margin-bottom: 4px;
+    font-size: 0.9rem;
+}
+
+.step-card p {
+    font-size: 0.8rem;
+    line-height: 1.4;
+}
+
+.step-number {
+    width: 30px;
+    height: 30px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-strong) 100%);
+    color: #04101f;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.82rem;
+    margin-bottom: 10px;
+}
+
+.guidelines-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.guideline-item {
+    display: flex;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.025);
+    padding: 12px 14px;
+    border-radius: 14px;
+    border: 1px solid var(--border-color);
+}
+
+.guideline-item.warning {
+    background: rgba(255, 191, 105, 0.08);
+    border-color: rgba(255, 191, 105, 0.22);
+}
+
+.guideline-icon {
+    font-size: 1rem;
+    line-height: 1;
+    margin-top: 1px;
+}
+
+.guideline-item strong {
+    display: block;
+    margin-bottom: 2px;
+    font-size: 0.84rem;
+}
+
+.guideline-item p {
+    font-size: 0.78rem;
+    line-height: 1.4;
+}
+
+.resume-card,
+.agreement-box {
+    background: rgba(13, 27, 47, 0.8);
+    padding: 14px 16px;
+    border-radius: 14px;
+    border: 1px solid var(--border-color);
+}
+
+.resume-card h3 {
+    margin-bottom: 6px;
+    font-size: 0.95rem;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    cursor: pointer;
+    color: var(--text-secondary);
+    font-size: 0.84rem;
+}
+
+.checkbox-label input {
+    width: 16px;
+    height: 16px;
+    margin-top: 2px;
+}
+
+.start-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.expiry-note {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    text-align: center;
+}
+
+/* Page navigation */
+.page-nav {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 16px;
+}
+
+/* Interview details grid */
+.details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.detail-card {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    background: linear-gradient(180deg, rgba(15, 29, 49, 0.92) 0%, rgba(9, 20, 36, 0.88) 100%);
+    padding: 14px 16px;
+    border-radius: 16px;
+    border: 1px solid var(--border-color);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.detail-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(86, 194, 255, 0.22);
+}
+
+.detail-icon {
+    font-size: 1.15rem;
+    line-height: 1;
+    margin-top: 2px;
+}
+
+.detail-card strong {
+    display: block;
+    margin-bottom: 2px;
+    font-size: 0.86rem;
+}
+
+.detail-card p {
+    font-size: 0.8rem;
+    margin: 0;
+    line-height: 1.4;
+}
+
+@media (max-width: 768px) {
+    .center-card,
+    .briefing-section {
+        padding: 16px;
+        border-radius: 16px;
+    }
+
+    .otp-digit {
+        width: 40px;
+        height: 48px;
+    }
+
+    .steps-grid,
+    .guidelines-list,
+    .details-grid {
+        grid-template-columns: 1fr;
+    }
+}

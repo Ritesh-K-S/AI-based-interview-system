@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard - AI Interview System{% endblock %}
+{% block css %}<link rel="stylesheet" href="/static/css/admin.css">{% endblock %}
+
+{% block body %}
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>AI Interview</h2>
+                <p id="adminNameDisplay">Admin</p>
+            </div>
+            <ul class="sidebar-nav">
+                <li><a href="#" class="active" data-section="dashboard">📊 Dashboard</a></li>
+                <li><a href="#" data-section="jobs">💼 Job Positions</a></li>
+                <li><a href="#" data-section="candidates">👤 Candidates</a></li>
+                <li><a href="#" data-section="interviews">🎙️ Interviews</a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <!-- Top bar with logout -->
+            <div class="top-bar">
+                <span id="roleDisplay" class="role-badge">Admin</span>
+                <button id="logoutBtn" class="btn btn-secondary btn-compact">Logout</button>
+            </div>
+
+            <div id="sectionDashboard" class="section-panel active">
+                <div class="page-header"><h1>Dashboard</h1></div>
+                <div class="stats-grid">
+                    <div class="stat-card"><div class="stat-value" id="statOpenJobs">0</div><div class="stat-label">Open Positions</div></div>
+                    <div class="stat-card"><div class="stat-value" id="statTotalCandidates">0</div><div class="stat-label">Total Candidates</div></div>
+                    <div class="stat-card"><div class="stat-value" id="statPendingInterviews">0</div><div class="stat-label">Pending Interviews</div></div>
+                    <div class="stat-card"><div class="stat-value" id="statCompletedInterviews">0</div><div class="stat-label">Completed Interviews</div></div>
+                </div>
+                <h2 class="section-title">Recent Interviews</h2>
+                <div class="table-wrapper">
+                <table class="data-table">
+                    <thead><tr><th>ID</th><th>Candidate</th><th>Job</th><th>Status</th><th>Score</th><th>Date</th></tr></thead>
+                    <tbody id="recentInterviewsBody"></tbody>
+                </table>
+                </div>
+                <div id="dashboardPagination" class="pagination"></div>
+            </div>
+
+            <div id="sectionJobs" class="section-panel">
+                <div class="page-header"><h1>Job Positions</h1><button class="btn btn-primary" id="btnCreateJob">+ Create Job</button></div>
+                <div class="filter-bar"><select id="jobStatusFilter"><option value="">All Status</option><option value="open">Open</option><option value="closed">Closed</option><option value="filled">Filled</option><option value="on_hold">On Hold</option></select></div>
+                <div class="table-wrapper">
+                <table class="data-table">
+                    <thead><tr><th>ID</th><th>Title</th><th>Department</th><th>Experience</th><th>Openings</th><th>Questions</th><th>Status</th><th>Actions</th></tr></thead>
+                    <tbody id="jobsTableBody"></tbody>
+                </table>
+                </div>
+                <div id="jobsPagination" class="pagination"></div>
+            </div>
+
+            <div id="sectionCandidates" class="section-panel">
+                <div class="page-header"><h1>Candidates</h1><button class="btn btn-primary" id="btnCreateCandidate">+ Add Candidate</button></div>
+                <div class="filter-bar"><input type="text" id="candidateSearch" placeholder="Search by name or email..."></div>
+                <div class="table-wrapper">
+                <table class="data-table">
+                    <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Registered</th><th>Actions</th></tr></thead>
+                    <tbody id="candidatesTableBody"></tbody>
+                </table>
+                </div>
+                <div id="candidatesPagination" class="pagination"></div>
+            </div>
+
+            <div id="sectionInterviews" class="section-panel">
+                <div class="page-header"><h1>Interviews</h1><button class="btn btn-primary" id="btnCreateInterview">+ Schedule Interview</button></div>
+                <div class="filter-bar">
+                    <select id="interviewStatusFilter"><option value="">All Status</option><option value="pending">Pending</option><option value="in_progress">In Progress</option><option value="interrupted">Interrupted</option><option value="completed">Completed</option><option value="terminated">Terminated</option><option value="deferred">Deferred</option></select>
+                    <select id="interviewJobFilter"><option value="">All Jobs</option></select>
+                </div>
+                <div class="table-wrapper">
+                <table class="data-table">
+                    <thead><tr><th>ID</th><th>Candidate</th><th>Job</th><th>Status</th><th>Score</th><th>Violations</th><th>Email</th><th>Date</th><th>Actions</th></tr></thead>
+                    <tbody id="interviewsTableBody"></tbody>
+                </table>
+                </div>
+                <div id="interviewsPagination" class="pagination"></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Create Job Modal -->
+    <div id="createJobModal" class="admin-modal hidden">
+        <div class="admin-modal-content">
+            <div class="modal-header">
+                <div>
+                    <h2>Create Job Position</h2>
+                    <p>Set up a role in a compact form and review it before saving.</p>
+                </div>
+                <button type="button" class="modal-close-btn" onclick="closeModal('createJobModal')" aria-label="Close job modal">×</button>
+            </div>
+            <form id="createJobForm">
+                <div class="modal-stack">
+                <div class="form-group"><label>Title *</label><input type="text" name="title" required></div>
+                <div class="form-group"><label>Description</label><textarea name="description"></textarea></div>
+                <div class="form-row two-column">
+                    <div class="form-group"><label>Department</label><input type="text" name="department"></div>
+                    <div class="form-group"><label>Location</label><input type="text" name="location"></div>
+                </div>
+                <div class="form-row two-column">
+                    <div><label>Min Experience (yrs)</label><input type="number" name="experience_min_years" value="0" min="0"></div>
+                    <div><label>Max Experience (yrs)</label><input type="number" name="experience_max_years" value="99" min="0"></div>
+                </div>
+                <div class="form-group"><label>Required Skills (comma-separated)</label><input type="text" name="required_skills" placeholder="Python, FastAPI, SQL..."></div>
+                <div class="form-group"><label>Total Openings</label><input type="number" name="total_openings" value="1" min="1"></div>
+                <div id="createJobError" class="error-msg hidden"></div>
+                <div id="createJobSuccess" class="form-message form-message-success hidden"></div>
+                </div>
+                <div class="modal-actions"><button type="button" class="btn btn-secondary" onclick="closeModal('createJobModal')">Close</button><button type="submit" class="btn btn-primary" id="btnSubmitJob">Create Job</button></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Create Candidate Modal -->
+    <div id="createCandidateModal" class="admin-modal hidden">
+        <div class="admin-modal-content">
+            <div class="modal-header">
+                <div>
+                    <h2>Add Candidate</h2>
+                    <p>Capture the candidate details here and keep the modal open until you close it.</p>
+                </div>
+                <button type="button" class="modal-close-btn" onclick="closeModal('createCandidateModal')" aria-label="Close candidate modal">×</button>
+            </div>
+            <form id="createCandidateForm">
+                <div class="modal-stack">
+                <div class="form-group"><label>Full Name *</label><input type="text" name="full_name" required></div>
+                <div class="form-group"><label>Email *</label><input type="email" name="email" required></div>
+                <div class="form-group"><label>Phone</label><input type="tel" name="phone"></div>
+                <div id="createCandidateError" class="error-msg hidden"></div>
+                <div id="createCandidateSuccess" class="form-message form-message-success hidden"></div>
+                </div>
+                <div class="modal-actions"><button type="button" class="btn btn-secondary" onclick="closeModal('createCandidateModal')">Close</button><button type="submit" class="btn btn-primary" id="btnSubmitCandidate">Add Candidate</button></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Schedule Interview Modal -->
+    <div id="createInterviewModal" class="admin-modal hidden">
+        <div class="admin-modal-content">
+            <div class="modal-header">
+                <div>
+                    <h2>Schedule Interview</h2>
+                    <p>Create the interview link, review delivery status, and close the modal when you are done.</p>
+                </div>
+                <button type="button" class="modal-close-btn" onclick="closeModal('createInterviewModal')" aria-label="Close interview modal">×</button>
+            </div>
+            <form id="createInterviewForm">
+                <div class="modal-stack">
+                <div class="form-group"><label>Select Candidate *</label><select name="candidate_id" id="interviewCandidateSelect" required><option value="">-- Select Candidate --</option></select></div>
+                <div class="form-group"><label>Select Job Position *</label><select name="job_id" id="interviewJobSelect" required><option value="">-- Select Job --</option></select></div>
+                <div class="form-group"><label>Number of Questions</label><input type="number" name="total_questions" value="5" min="1" max="20"></div>
+                <p class="form-note">If the same candidate has an existing pending interview for this job, it will be automatically deferred. Questions will be auto-generated if they do not exist yet, and the invitation email will be sent immediately.</p>
+                <div id="createInterviewError" class="error-msg hidden"></div>
+                <div id="createInterviewSuccess" class="form-message form-message-success hidden"></div>
+                </div>
+                <div class="modal-actions"><button type="button" class="btn btn-secondary" onclick="closeModal('createInterviewModal')">Close</button><button type="submit" class="btn btn-primary" id="btnSubmitInterview">Schedule & Send Email</button></div>
+            </form>
+        </div>
+    </div>
+{% endblock %}
+
+{% block scripts %}
+    <script src="/static/js/admin-dashboard.js"></script>
+{% endblock %}

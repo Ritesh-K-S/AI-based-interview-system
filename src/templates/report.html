@@ -1,0 +1,197 @@
+{% extends "base.html" %}
+{% block title %}Interview Report - AI Interview System{% endblock %}
+{% block css %}<link rel="stylesheet" href="/static/css/report.css">{% endblock %}
+
+{% block body %}
+    <div class="report-page">
+        <div class="report-shell">
+            <header class="report-header">
+                <div>
+                    <p class="report-kicker">Interview Report</p>
+                    <h1 id="reportTitle">Loading report...</h1>
+                    <p id="reportSubtitle" class="report-subtitle">Preparing the interview summary and question-level insights.</p>
+                </div>
+                <a class="btn btn-secondary btn-compact" href="/dashboard">Back to Dashboard</a>
+            </header>
+
+            <main id="reportContent" class="report-content hidden">
+                <section class="report-hero-grid">
+                    <article class="report-card report-overview">
+                        <div class="report-card-head">
+                            <h2>Overview</h2>
+                            <span id="reportStatus" class="status-pill">Pending</span>
+                        </div>
+                        <div class="report-stats-grid">
+                            <div class="mini-stat"><span>Score</span><strong id="overallScore">-</strong></div>
+                            <div class="mini-stat"><span>Answered</span><strong id="questionsAnswered">-</strong></div>
+                            <div class="mini-stat"><span>Violations</span><strong id="violationCount">-</strong></div>
+                            <div class="mini-stat"><span>Duration</span><strong id="durationValue">-</strong></div>
+                        </div>
+                        <div class="summary-grid">
+                            <div><label>Candidate</label><p id="candidateName">-</p></div>
+                            <div><label>Email</label><p id="candidateEmail">-</p></div>
+                            <div><label>Role</label><p id="jobRole">-</p></div>
+                            <div><label>Completed</label><p id="completedAt">-</p></div>
+                        </div>
+                    </article>
+
+                    <article class="report-card report-risk-card">
+                        <div class="report-card-head">
+                            <h2>Session Health</h2>
+                        </div>
+                        <div id="riskSummary" class="risk-summary">Checking signals...</div>
+                        <div id="terminationSummary" class="termination-note hidden"></div>
+                    </article>
+                </section>
+
+                <section class="report-grid">
+                    <article class="report-card report-questions-card">
+                        <div class="report-card-head">
+                            <h2>Question Breakdown</h2>
+                            <span id="questionCountLabel" class="card-meta">0 items</span>
+                        </div>
+                        <div id="questionsList" class="question-list"></div>
+                    </article>
+
+                    <article class="report-card report-events-card">
+                        <div class="report-card-head">
+                            <h2>Proctoring Events</h2>
+                            <span id="eventCountLabel" class="card-meta">0 events</span>
+                        </div>
+                        <div id="eventsList" class="event-list"></div>
+                    </article>
+                </section>
+            </main>
+
+            <div id="reportLoading" class="report-empty-state">
+                <div class="spinner-ring"></div>
+                <h2>Loading report</h2>
+                <p>Fetching the latest evaluation and proctoring details.</p>
+            </div>
+
+            <div id="reportError" class="report-empty-state hidden">
+                <h2>Unable to load report</h2>
+                <p id="reportErrorMessage">The report could not be retrieved.</p>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block scripts %}
+    <script>
+        (function () {
+            var interviewId = {{ interview_id }};
+
+            function text(value, fallback) {
+                return value == null || value === "" ? (fallback || "-") : value;
+            }
+
+            function formatDate(value) {
+                if (!value) return "-";
+                return value;
+            }
+
+            function formatDuration(value) {
+                if (!value && value !== 0) return "-";
+                var totalSeconds = Number(value);
+                if (Number.isNaN(totalSeconds)) return value;
+                var minutes = Math.floor(totalSeconds / 60);
+                var seconds = totalSeconds % 60;
+                return minutes + "m " + seconds + "s";
+            }
+
+            function getSeverityClass(severity) {
+                var value = (severity || "").toString().toLowerCase();
+                if (value === "high") return "severity-high";
+                if (value === "medium") return "severity-medium";
+                return "severity-low";
+            }
+
+            function renderQuestions(questions) {
+                var list = document.getElementById("questionsList");
+                document.getElementById("questionCountLabel").textContent = questions.length + " items";
+                if (!questions.length) {
+                    list.innerHTML = "<div class='empty-inline'>No saved answers were found for this interview.</div>";
+                    return;
+                }
+
+                list.innerHTML = questions.map(function (question) {
+                    return "<article class='question-item'>" +
+                        "<div class='question-head'><span class='question-index'>Q" + text(question.QuestionIndex, "-") + "</span><span class='question-score'>Score: " + text(question.Score, "-") + "</span></div>" +
+                        "<h3>" + text(question.QuestionText, "Question unavailable") + "</h3>" +
+                        "<div class='question-answer'><label>Answer</label><p>" + text(question.AnswerText, "No answer captured") + "</p></div>" +
+                        "<div class='question-feedback'><label>Feedback</label><p>" + text(question.Feedback, "No feedback available") + "</p></div>" +
+                        "<div class='question-meta'><span>Answer Duration</span><strong>" + formatDuration(question.AnswerDuration) + "</strong></div>" +
+                        "</article>";
+                }).join("");
+            }
+
+            function renderEvents(events) {
+                var list = document.getElementById("eventsList");
+                document.getElementById("eventCountLabel").textContent = events.length + " events";
+                if (!events.length) {
+                    list.innerHTML = "<div class='empty-inline'>No proctoring events were recorded for this interview.</div>";
+                    return;
+                }
+
+                list.innerHTML = events.map(function (event) {
+                    return "<article class='event-item'>" +
+                        "<div class='event-head'><span class='event-type'>" + text(event.EventType, "Event") + "</span><span class='event-severity " + getSeverityClass(event.Severity) + "'>" + text(event.Severity, "low") + "</span></div>" +
+                        "<p>" + text(event.Description, "No description available") + "</p>" +
+                        "<time>" + formatDate(event.Timestamp) + "</time>" +
+                        "</article>";
+                }).join("");
+            }
+
+            function renderSummary(summary, events) {
+                document.getElementById("reportTitle").textContent = text(summary.FullName, "Candidate") + " - " + text(summary.JobRole, "Interview Report");
+                document.getElementById("reportSubtitle").textContent = "Interview #" + text(summary.InterviewId, interviewId) + " with evaluation, timing, and monitoring signals.";
+                document.getElementById("reportStatus").textContent = text(summary.Status, "unknown");
+                document.getElementById("reportStatus").classList.add("status-" + String(summary.Status || "unknown").toLowerCase());
+                document.getElementById("overallScore").textContent = text(summary.OverallScore, "-");
+                document.getElementById("questionsAnswered").textContent = text(summary.QuestionsAnswered, 0) + " / " + text(summary.TotalQuestions, 0);
+                document.getElementById("violationCount").textContent = text(summary.ViolationCount, 0);
+                document.getElementById("durationValue").textContent = formatDuration(summary.Duration);
+                document.getElementById("candidateName").textContent = text(summary.FullName);
+                document.getElementById("candidateEmail").textContent = text(summary.Email);
+                document.getElementById("jobRole").textContent = text(summary.JobRole);
+                document.getElementById("completedAt").textContent = formatDate(summary.CompletedAt || summary.StartedAt);
+
+                var riskSummary = "Low monitoring activity";
+                if ((summary.ViolationCount || 0) >= 5) riskSummary = "Critical monitoring activity detected";
+                else if ((summary.ViolationCount || 0) >= 3) riskSummary = "Elevated monitoring activity detected";
+                else if (events.length) riskSummary = "Minor monitoring activity recorded";
+                document.getElementById("riskSummary").textContent = riskSummary;
+
+                if (summary.IsTerminated) {
+                    var term = document.getElementById("terminationSummary");
+                    term.textContent = text(summary.TerminationReason, "Interview terminated due to repeated violations.");
+                    term.classList.remove("hidden");
+                }
+            }
+
+            async function loadReport() {
+                try {
+                    var response = await fetch("/api/interview/report/" + interviewId);
+                    if (!response.ok) {
+                        var errorData = await response.json();
+                        throw new Error(errorData.detail || "Report not found.");
+                    }
+                    var data = await response.json();
+                    if (!data.summary) throw new Error("Report summary is not available.");
+                    renderSummary(data.summary, data.proctoring_events || []);
+                    renderQuestions(data.questions || []);
+                    renderEvents(data.proctoring_events || []);
+                    document.getElementById("reportLoading").classList.add("hidden");
+                    document.getElementById("reportContent").classList.remove("hidden");
+                } catch (error) {
+                    document.getElementById("reportLoading").classList.add("hidden");
+                    document.getElementById("reportErrorMessage").textContent = error.message || "The report could not be retrieved.";
+                    document.getElementById("reportError").classList.remove("hidden");
+                }
+            }
+
+            loadReport();
+        })();
+    </script>
+{% endblock %}

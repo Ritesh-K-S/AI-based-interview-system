@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}AI Interview - In Progress{% endblock %}
+{% block css %}<link rel="stylesheet" href="/static/css/interview.css?v=2">{% endblock %}
+
+{% block body %}
+    <div class="app-container">
+        <header class="interview-header">
+            <div class="header-left"><h1>AI Interview</h1><span id="interviewStatus" class="status-badge">In Progress</span></div>
+            <div class="header-right"><div id="timer" class="timer">00:00</div><div id="questionCounter" class="question-counter">Q 1/10</div></div>
+        </header>
+        <main class="interview-container">
+            <div class="interview-left">
+                <div class="interviewer-section">
+                    <div class="interviewer-avatar"><div class="avatar-circle">AI</div><div id="speakingIndicator" class="speaking-indicator hidden"><span></span><span></span><span></span></div></div>
+                    <div class="question-bubble" id="questionBubble"><p id="questionText">Preparing your interview, please wait...</p></div>
+                </div>
+            </div>
+            <div class="interview-right">
+                <div class="interview-video-section">
+                    <video id="interviewVideo" autoplay muted playsinline></video>
+                    <canvas id="proctoringCanvas" class="hidden"></canvas>
+                    <div id="proctoringStatus" class="proctoring-status"><span class="proctoring-dot green"></span><span>Monitoring Active</span></div>
+                </div>
+                <div class="answer-section">
+                    <div id="listeningStatus" class="status-indicator listening hidden"><div class="pulse-dot"></div><span>Listening... Speak your answer</span></div>
+                    <div id="processingStatus" class="status-indicator processing hidden"><div class="spinner"></div><span>Processing your answer...</span></div>
+                    <div class="answer-controls">
+                        <button id="btnSubmitAnswer" class="btn btn-success btn-large hidden">✅ Submit Answer</button>
+                    </div>
+                </div>
+            </div>
+            <div id="violationsPanel" class="violations-panel hidden">
+                <div class="violation-alert"><span class="violation-icon">⚠️</span><span id="violationMessage">Warning</span></div>
+            </div>
+        </main>
+        <div id="warningBadge" class="warning-badge hidden"><span>⚠️</span><span id="warningCount">0</span> warnings</div>
+        <div id="fullscreenOverlay" class="fullscreen-overlay"><div class="fullscreen-overlay-content"><h2>🎙️ Ready to Start</h2><p>Click the button below to enter full-screen mode and begin your interview.</p><button id="btnEnterFullscreen" class="btn btn-primary btn-large">Enter Full Screen & Start</button></div></div>
+        <div id="completeModal" class="modal hidden"><div class="modal-content"><h2>Interview Complete</h2><p>Thank you for completing the interview. Your responses have been submitted for review by the hiring team.</p><div id="finalSummary" class="final-summary"></div><p style="color:#71767b;margin-top:16px;font-size:0.95rem;">You may now close this window.</p></div></div>
+        <div id="terminatedModal" class="modal hidden"><div class="modal-content modal-danger"><h2>Interview Terminated</h2><p id="terminationReason">Your interview has been terminated due to violations.</p></div></div>
+        <div id="fullscreenWarning" class="fullscreen-warning hidden"><div class="fullscreen-warning-content"><div class="warning-icon-large">🛑</div><h2>Full Screen Required</h2><p>You have exited full-screen mode. This has been recorded as a violation. The interview must be conducted in full-screen mode at all times.</p><button id="btnReenterFullscreen" class="btn btn-primary btn-large">Return to Full Screen</button></div></div>
+        <div id="violationPopup" class="violation-popup hidden"><div class="violation-popup-content"><div class="warning-icon-large">⚠️</div><h3 id="popupTitle">Violation Detected</h3><p id="popupMessage">Tab switching detected. This has been recorded.</p><button id="btnDismissViolation" class="btn btn-secondary">I Understand</button></div></div>
+    </div>
+{% endblock %}
+
+{% block scripts %}
+    <script src="/static/js/modules/camera.js"></script>
+    <script src="/static/js/modules/recording.js"></script>
+    <script src="/static/js/modules/tab-detection.js"></script>
+    <script src="/static/js/modules/websocket-client.js"></script>
+    <script src="/static/js/modules/fullscreen.js"></script>
+    <script src="/static/js/interview.js"></script>
+{% endblock %}

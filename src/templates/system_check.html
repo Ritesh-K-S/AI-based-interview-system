@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}System Check - AI Interview{% endblock %}
+{% block css %}<link rel="stylesheet" href="/static/css/system-check.css?v=2">{% endblock %}
+
+{% block body %}
+    <div class="app-container">
+        <header class="app-header"><h1>AI Interview System</h1><p class="subtitle">Pre-Interview System Check</p></header>
+        <main class="check-container">
+            <div class="video-section">
+                <div class="video-wrapper">
+                    <video id="videoPreview" autoplay muted playsinline></video>
+                    <canvas id="faceOverlay"></canvas>
+                    <div id="faceGuide" class="face-status-overlay"><p id="faceInstruction">Detecting face...</p></div>
+                </div>
+                <div id="brightnessIndicator" class="brightness-indicator">
+                    <span class="label">Brightness:</span>
+                    <div class="brightness-bar"><div id="brightnessLevel" class="brightness-level"></div></div>
+                    <span id="brightnessText">Checking...</span>
+                </div>
+            </div>
+            <div class="status-section">
+                <h2>System Checks</h2>
+                <div class="check-list">
+                    <div class="check-item" id="checkCamera"><span class="check-icon">⏳</span><span class="check-label">Camera</span><span class="check-status" id="cameraStatusText">Checking...</span></div>
+                    <div class="check-item" id="checkMic"><span class="check-icon">⏳</span><span class="check-label">Microphone</span><span class="check-status" id="micStatusText">Checking...</span></div>
+                    <div class="check-item" id="checkSpeaker"><span class="check-icon">⏳</span><span class="check-label">Speaker</span><span class="check-status" id="speakerStatusText">Not tested</span></div>
+                    <div class="check-item" id="checkFace"><span class="check-icon">⏳</span><span class="check-label">Face Detection</span><span class="check-status" id="faceStatusText">Checking...</span></div>
+                    <div class="check-item" id="checkBrightness"><span class="check-icon">⏳</span><span class="check-label">Lighting</span><span class="check-status" id="brightnessStatusText">Checking...</span></div>
+                    <div class="check-item" id="checkPermission"><span class="check-icon">⏳</span><span class="check-label">Permissions</span><span class="check-status" id="permissionStatusText">Checking...</span></div>
+                    <div class="check-item" id="checkRecording"><span class="check-icon">⏳</span><span class="check-label">Practice Recording</span><span class="check-status" id="recordingStatusText">Not done</span></div>
+                </div>
+                <div class="mic-level-section"><label>Microphone Level:</label><div class="mic-level-bar"><div id="micLevel" class="mic-level"></div></div></div>
+                <div class="action-buttons">
+                    <button id="btnTestSpeaker" class="btn btn-secondary">🔊 Test Speaker</button>
+                    <button id="btnStartRecording" class="btn btn-primary">🎙️ Start Practice Recording</button>
+                    <button id="btnStopRecording" class="btn btn-danger" disabled>⏹️ Stop Recording</button>
+                </div>
+                <div id="playbackSection" class="playback-section hidden">
+                    <h3>Practice Recording Playback</h3>
+                    <video id="practicePlayback" controls></video>
+                    <button id="btnRetryRecording" class="btn btn-secondary">🔄 Retry Recording</button>
+                    <button id="btnAcceptRecording" class="btn btn-success">✅ Accept & Continue</button>
+                </div>
+                <div class="continue-section">
+                    <button id="btnContinue" class="btn btn-large btn-success" disabled>Start Interview →</button>
+                    <p id="continueMessage" class="continue-message">Complete all checks to continue</p>
+                </div>
+            </div>
+        </main>
+    </div>
+{% endblock %}
+
+{% block scripts %}
+    <script src="/static/js/modules/camera.js"></script>
+    <script src="/static/js/modules/microphone.js"></script>
+    <script src="/static/js/modules/speaker.js"></script>
+    <script src="/static/js/modules/face-detection.js"></script>
+    <script src="/static/js/modules/recording.js"></script>
+    <script src="/static/js/modules/tab-detection.js"></script>
+    <script src="/static/js/modules/upload.js"></script>
+    <script src="/static/js/system-check.js"></script>
+{% endblock %}

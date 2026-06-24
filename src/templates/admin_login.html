@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}Admin Login - AI Interview System{% endblock %}
+{% block css %}<link rel="stylesheet" href="/static/css/admin.css">{% endblock %}
+
+{% block body %}
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <h1>AI Interview System</h1>
+                <p>Admin Portal</p>
+            </div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required autocomplete="username">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required autocomplete="current-password">
+                </div>
+                <div id="loginError" class="error-msg hidden"></div>
+                <button type="submit" class="btn btn-primary btn-large" style="width:100%">
+                    Login
+                </button>
+            </form>
+        </div>
+    </div>
+{% endblock %}
+
+{% block scripts %}
+    <script>
+        document.getElementById("loginForm").addEventListener("submit", async function(e) {
+            e.preventDefault();
+            var errorEl = document.getElementById("loginError");
+            errorEl.classList.add("hidden");
+
+            var username = document.getElementById("username").value.trim();
+            var password = document.getElementById("password").value;
+
+            if (!username || !password) {
+                errorEl.textContent = "Please enter both username and password.";
+                errorEl.classList.remove("hidden");
+                return;
+            }
+
+            try {
+                var response = await fetch("/api/admin/login", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ username: username, password: password })
+                });
+
+                if (!response.ok) {
+                    var err = await response.json();
+                    errorEl.textContent = err.detail || "Invalid credentials";
+                    errorEl.classList.remove("hidden");
+                    return;
+                }
+
+                var data = await response.json();
+                sessionStorage.setItem("admin_token", data.access_token);
+                sessionStorage.setItem("admin_name", data.full_name);
+                sessionStorage.setItem("admin_id", data.admin_id);
+                sessionStorage.setItem("admin_role", data.role);
+                window.location.href = "/dashboard";
+            } catch (err) {
+                errorEl.textContent = "Connection error. Please try again.";
+                errorEl.classList.remove("hidden");
+            }
+        });
+
+        if (sessionStorage.getItem("admin_token")) {
+            window.location.href = "/dashboard";
+        }
+    </script>
+{% endblock %}

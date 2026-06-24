@@ -1,0 +1,229 @@
+{% extends "base.html" %}
+{% block title %}Interview Briefing - AI Interview System{% endblock %}
+{% block css %}<link rel="stylesheet" href="/static/css/briefing.css?v=2">{% endblock %}
+
+{% block body %}
+    <div class="app-container">
+        <div id="loadingState" class="center-card">
+            <h2>Validating your interview link...</h2>
+            <p>Please wait.</p>
+        </div>
+
+        <div id="errorState" class="center-card hidden">
+            <h2 style="color:#f4212e;">Link Invalid</h2>
+            <p id="errorMessage">This interview link is expired or invalid.</p>
+        </div>
+
+        <div id="otpState" class="center-card hidden">
+            <h2 style="color:#1d9bf0;">Verify Your Identity</h2>
+            <p>We've sent a <strong>6</strong>-digit verification code to <strong id="otpEmailDisplay"></strong></p>
+            <div class="otp-input-section">
+                <div class="otp-inputs" id="otpInputs">
+                    <input type="text" maxlength="1" class="otp-digit" data-index="0" inputmode="numeric" autocomplete="one-time-code">
+                    <input type="text" maxlength="1" class="otp-digit" data-index="1" inputmode="numeric">
+                    <input type="text" maxlength="1" class="otp-digit" data-index="2" inputmode="numeric">
+                    <input type="text" maxlength="1" class="otp-digit" data-index="3" inputmode="numeric">
+                    <input type="text" maxlength="1" class="otp-digit" data-index="4" inputmode="numeric">
+                    <input type="text" maxlength="1" class="otp-digit" data-index="5" inputmode="numeric">
+                </div>
+                <div id="otpError" class="error-msg hidden" style="margin-top:12px;"></div>
+                <div id="otpSuccess" class="hidden" style="background:rgba(0,186,124,0.15);border:1px solid #00ba7c;color:#00ba7c;padding:10px;border-radius:8px;margin-top:12px;font-size:14px;"></div>
+                <button id="btnVerifyOtp" class="btn btn-primary btn-large" style="width:100%;margin-top:16px;" disabled>Verify Code</button>
+                <div style="margin-top:16px;display:flex;justify-content:space-between;align-items:center;">
+                    <span id="otpTimer" style="color:#71767b;font-size:14px;">Expires in 5:00</span>
+                    <button id="btnResendOtp" class="btn btn-secondary" style="padding:6px 14px;font-size:13px;" disabled>Resend Code</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="briefingContent" class="hidden">
+            <header class="briefing-header"><h1>AI Interview System</h1><p>Interview Guidelines</p></header>
+            <div class="briefing-body">
+
+                <!-- PAGE 1: Welcome + Interview Process -->
+                <div id="briefingPage1" class="briefing-page">
+                    <section class="briefing-section">
+                        <h2>Welcome, <span id="candidateName"></span>!</h2>
+                        <p>You have been invited to interview for the following position:</p>
+                        <div class="job-card"><h3 id="jobTitle"></h3><p id="jobDescription"></p><div class="job-meta"><span id="jobDepartment"></span><span id="jobSkills"></span></div></div>
+                    </section>
+                    <section class="briefing-section">
+                        <h2>Interview Process</h2>
+                        <div class="steps-grid">
+                            <div class="step-card"><div class="step-number">1</div><h4>System Check</h4><p>We'll verify your camera, microphone, speaker, and internet connection.</p></div>
+                            <div class="step-card"><div class="step-number">2</div><h4>Practice Recording</h4><p>A brief practice recording to ensure your setup is working perfectly.</p></div>
+                            <div class="step-card"><div class="step-number">3</div><h4>AI Interview</h4><p>Our AI interviewer will ask questions. Speak naturally — it's conversational.</p></div>
+                            <div class="step-card"><div class="step-number">4</div><h4>Completion</h4><p>Your responses will be reviewed by the hiring team.</p></div>
+                        </div>
+                    </section>
+                    <div class="page-nav"><button id="btnPage1Next" class="btn btn-primary btn-large">Next →</button></div>
+                </div>
+
+                <!-- PAGE 2: Guidelines + Resume + Agreement -->
+                <div id="briefingPage2" class="briefing-page hidden">
+                    <section class="briefing-section">
+                        <h2>Important Guidelines</h2>
+                        <div class="guidelines-list">
+                            <div class="guideline-item"><span class="guideline-icon">📹</span><div><strong>Camera & Microphone Required</strong><p>Your webcam and microphone must stay on throughout the interview.</p></div></div>
+                            <div class="guideline-item"><span class="guideline-icon">🖥️</span><div><strong>Full Screen Mode</strong><p>The interview runs in full-screen mode. Do not exit full-screen or switch tabs.</p></div></div>
+                            <div class="guideline-item"><span class="guideline-icon">🔇</span><div><strong>Quiet Environment</strong><p>Find a quiet, well-lit room. Avoid background noise and distractions.</p></div></div>
+                            <div class="guideline-item"><span class="guideline-icon">👤</span><div><strong>Solo Participation</strong><p>Only you should be visible in the camera. No other persons or mobile phones.</p></div></div>
+                            <div class="guideline-item"><span class="guideline-icon">🎙️</span><div><strong>Voice-Based Answers</strong><p>Listen to each question carefully, then speak your answer naturally.</p></div></div>
+                            <div class="guideline-item"><span class="guideline-icon">🔄</span><div><strong>Connection Issues</strong><p>If your connection drops, use the same link to resume from where you left off.</p></div></div>
+                            <div class="guideline-item warning"><span class="guideline-icon">⚠️</span><div><strong>Anti-Cheat Monitoring</strong><p>AI proctoring is active. Tab switching, phone usage, multiple persons, or exiting full-screen will be recorded as violations.</p></div></div>
+                        </div>
+                    </section>
+                    <div id="resumeSection" class="briefing-section hidden">
+                        <div class="resume-card"><h3>Resume Interview</h3><p>Your previous session was interrupted. You can continue from where you left off.</p><p>Questions completed: <strong id="resumeProgress"></strong></p></div>
+                    </div>
+                    <section class="briefing-section">
+                        <div class="agreement-box"><label class="checkbox-label"><input type="checkbox" id="agreeCheckbox"><span>I have read and understood all the guidelines above. I agree to the proctoring and monitoring during the interview.</span></label></div>
+                        <p id="linkExpiry" class="expiry-note" style="margin-top:14px;"></p>
+                    </section>
+                    <div class="page-nav"><button id="btnPage2Back" class="btn btn-secondary btn-large">← Back</button><button id="btnPage2Next" class="btn btn-primary btn-large" disabled>Next →</button></div>
+                </div>
+
+                <!-- PAGE 3: Interview Details -->
+                <div id="briefingPage3" class="briefing-page hidden">
+                    <section class="briefing-section">
+                        <h2>Interview Details</h2>
+                        <p style="margin-bottom:20px;">Here's what to expect during your interview:</p>
+                        <div class="details-grid">
+                            <div class="detail-card"><div class="detail-icon">📝</div><div><strong>Total Questions</strong><p id="detailQuestions">5 Questions</p></div></div>
+                            <div class="detail-card"><div class="detail-icon">⏱️</div><div><strong>Estimated Duration</strong><p id="detailDuration">~10 Minutes</p></div></div>
+                            <div class="detail-card"><div class="detail-icon">🎤</div><div><strong>Answer Mode</strong><p>Voice-based responses — speak your answers naturally</p></div></div>
+                            <div class="detail-card"><div class="detail-icon">🤖</div><div><strong>AI Interviewer</strong><p>Questions are asked by an AI with follow-up questions based on your answers</p></div></div>
+                            <div class="detail-card"><div class="detail-icon">🔇</div><div><strong>Silence Detection</strong><p id="detailSilence">Auto-submits after 3 seconds of silence</p></div></div>
+                            <div class="detail-card"><div class="detail-icon">🛡️</div><div><strong>Proctoring</strong><p>Face detection and tab monitoring are active throughout</p></div></div>
+                        </div>
+                    </section>
+                    <section class="briefing-section" style="text-align:center;">
+                        <h2>Ready to Begin?</h2>
+                        <p style="margin-bottom:20px;">You'll first go through a quick system check to verify your setup, then the interview will begin.</p>
+                        <button id="btnStartInterview" class="btn btn-primary btn-large">Proceed to System Check →</button>
+                    </section>
+                    <div class="page-nav"><button id="btnPage3Back" class="btn btn-secondary btn-large">← Back</button></div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block scripts %}
+    <script>
+        var interviewData = null;
+        var candidateEmail = null;
+        var currentToken = null;
+        var otpTimerInterval = null;
+
+        async function init() {
+            var params = new URLSearchParams(window.location.search);
+            currentToken = params.get("token");
+            if (!currentToken) { showError("No interview token found in the URL."); return; }
+
+            try {
+                var resp = await fetch("/api/interview/validate-token?token=" + encodeURIComponent(currentToken), { method: "POST" });
+                if (!resp.ok) { var err = await resp.json(); showError(err.detail || "This interview link is expired or invalid."); return; }
+                var result = await resp.json();
+                if (result.requires_otp) { candidateEmail = result.email; showOtpVerification(result.email_masked, result.otp_sent); }
+                else { interviewData = result.interview; sessionStorage.setItem("interview_token", currentToken); sessionStorage.setItem("interview_id", interviewData.InterviewId); showBriefing(); }
+            } catch (err) { showError("Unable to connect to the server. Please try again later."); }
+        }
+
+        function showOtpVerification(maskedEmail, otpSent) {
+            document.getElementById("loadingState").classList.add("hidden");
+            document.getElementById("otpState").classList.remove("hidden");
+            document.getElementById("otpEmailDisplay").textContent = maskedEmail;
+            if (!otpSent) { document.getElementById("otpError").textContent = "Failed to send OTP."; document.getElementById("otpError").classList.remove("hidden"); }
+            startOtpTimer(5 * 60); setupOtpInputs();
+        }
+
+        function setupOtpInputs() {
+            var inputs = document.querySelectorAll(".otp-digit");
+            inputs.forEach(function(input, idx) {
+                input.addEventListener("input", function() { this.value = this.value.replace(/[^0-9]/g, ""); if (this.value && idx < inputs.length - 1) inputs[idx + 1].focus(); checkOtpComplete(); });
+                input.addEventListener("keydown", function(e) { if (e.key === "Backspace" && !this.value && idx > 0) inputs[idx - 1].focus(); });
+                input.addEventListener("paste", function(e) { e.preventDefault(); var p = (e.clipboardData || window.clipboardData).getData("text").replace(/[^0-9]/g, ""); for (var i = 0; i < p.length && i < inputs.length; i++) inputs[i].value = p[i]; inputs[Math.min(p.length, inputs.length - 1)].focus(); checkOtpComplete(); });
+            });
+            inputs[0].focus();
+        }
+
+        function checkOtpComplete() { var f = true; document.querySelectorAll(".otp-digit").forEach(function(i) { if (!i.value) f = false; }); document.getElementById("btnVerifyOtp").disabled = !f; }
+        function getOtpValue() { var o = ""; document.querySelectorAll(".otp-digit").forEach(function(i) { o += i.value; }); return o; }
+        function clearOtpInputs() { document.querySelectorAll(".otp-digit").forEach(function(i) { i.value = ""; }); document.querySelectorAll(".otp-digit")[0].focus(); document.getElementById("btnVerifyOtp").disabled = true; }
+
+        function startOtpTimer(seconds) {
+            var expiry = Date.now() + seconds * 1000;
+            document.getElementById("btnResendOtp").disabled = true;
+            if (otpTimerInterval) clearInterval(otpTimerInterval);
+            otpTimerInterval = setInterval(function() {
+                var rem = Math.max(0, Math.floor((expiry - Date.now()) / 1000));
+                document.getElementById("otpTimer").textContent = "Expires in " + Math.floor(rem / 60) + ":" + (rem % 60 < 10 ? "0" : "") + (rem % 60);
+                if (rem <= 0) { clearInterval(otpTimerInterval); document.getElementById("otpTimer").textContent = "Code expired"; document.getElementById("btnResendOtp").disabled = false; }
+                if (rem <= (5 * 60 - 30)) document.getElementById("btnResendOtp").disabled = false;
+            }, 1000);
+        }
+
+        document.getElementById("btnVerifyOtp").addEventListener("click", async function() {
+            var otp = getOtpValue(); if (otp.length < 6) return;
+            var errorEl = document.getElementById("otpError"), successEl = document.getElementById("otpSuccess");
+            errorEl.classList.add("hidden"); successEl.classList.add("hidden"); this.disabled = true; this.textContent = "Verifying...";
+            try {
+                var resp = await fetch("/api/interview/verify-otp", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: candidateEmail, otp: otp }) });
+                if (!resp.ok) { var err = await resp.json(); errorEl.textContent = err.detail || "Invalid OTP"; errorEl.classList.remove("hidden"); clearOtpInputs(); this.textContent = "Verify Code"; if (resp.status === 429) document.getElementById("btnResendOtp").disabled = false; return; }
+                var result = await resp.json();
+                if (result.verified) { clearInterval(otpTimerInterval); successEl.textContent = "Verified! Loading..."; successEl.classList.remove("hidden"); interviewData = result.interview; sessionStorage.setItem("interview_token", currentToken); sessionStorage.setItem("interview_id", interviewData.InterviewId); setTimeout(function() { document.getElementById("otpState").classList.add("hidden"); showBriefing(); }, 1000); }
+            } catch (err) { errorEl.textContent = "Connection error."; errorEl.classList.remove("hidden"); this.textContent = "Verify Code"; }
+        });
+
+        document.getElementById("btnResendOtp").addEventListener("click", async function() {
+            document.getElementById("otpError").classList.add("hidden"); this.disabled = true; this.textContent = "Sending...";
+            try { var resp = await fetch("/api/interview/resend-otp", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ token: currentToken }) }); if (resp.ok) { clearOtpInputs(); startOtpTimer(5 * 60); } else { var err = await resp.json(); document.getElementById("otpError").textContent = err.detail || "Failed"; document.getElementById("otpError").classList.remove("hidden"); } } catch (err) { document.getElementById("otpError").textContent = "Connection error."; document.getElementById("otpError").classList.remove("hidden"); }
+            this.textContent = "Resend Code";
+        });
+
+        function showError(msg) { document.getElementById("loadingState").classList.add("hidden"); document.getElementById("errorMessage").textContent = msg; document.getElementById("errorState").classList.remove("hidden"); }
+
+        function showBriefing() {
+            document.getElementById("loadingState").classList.add("hidden"); document.getElementById("otpState").classList.add("hidden"); document.getElementById("briefingContent").classList.remove("hidden");
+            document.getElementById("candidateName").textContent = interviewData.FullName || "";
+            document.getElementById("jobTitle").textContent = interviewData.JobTitle || interviewData.JobRole || "";
+            document.getElementById("jobDescription").textContent = interviewData.JobDescription || "";
+            var deptEl = document.getElementById("jobDepartment");
+            var skillsEl = document.getElementById("jobSkills");
+            if (interviewData.Department) { deptEl.textContent = "📁 " + interviewData.Department; } else { deptEl.style.display = "none"; }
+            if (interviewData.RequiredSkills) { skillsEl.textContent = "🛠️ " + interviewData.RequiredSkills; } else { skillsEl.style.display = "none"; }
+            if (interviewData.TokenExpiresAt) document.getElementById("linkExpiry").textContent = "Link expires: " + interviewData.TokenExpiresAt;
+            if (interviewData.Status === "interrupted" && interviewData.ResumeData) { document.getElementById("resumeSection").classList.remove("hidden"); document.getElementById("resumeProgress").textContent = ((interviewData.CurrentQuestionIndex || 1) - 1) + " / " + (interviewData.TotalQuestions || 5); }
+
+            // Populate interview details (page 3)
+            var totalQ = interviewData.TotalQuestions || 5;
+            document.getElementById("detailQuestions").textContent = totalQ + " Questions";
+            document.getElementById("detailDuration").textContent = "~" + (totalQ * 2) + " Minutes";
+        }
+
+        // Page navigation
+        document.getElementById("btnPage1Next").addEventListener("click", function() {
+            document.getElementById("briefingPage1").classList.add("hidden");
+            document.getElementById("briefingPage2").classList.remove("hidden");
+        });
+        document.getElementById("btnPage2Back").addEventListener("click", function() {
+            document.getElementById("briefingPage2").classList.add("hidden");
+            document.getElementById("briefingPage1").classList.remove("hidden");
+        });
+        document.getElementById("btnPage2Next").addEventListener("click", function() {
+            document.getElementById("briefingPage2").classList.add("hidden");
+            document.getElementById("briefingPage3").classList.remove("hidden");
+        });
+        document.getElementById("btnPage3Back").addEventListener("click", function() {
+            document.getElementById("briefingPage3").classList.add("hidden");
+            document.getElementById("briefingPage2").classList.remove("hidden");
+        });
+
+        document.getElementById("agreeCheckbox").addEventListener("change", function() { document.getElementById("btnPage2Next").disabled = !this.checked; });
+        document.getElementById("btnStartInterview").addEventListener("click", function() { window.location.href = "/interview/system-check?interview_id=" + interviewData.InterviewId; });
+
+        init();
+    </script>
+{% endblock %}

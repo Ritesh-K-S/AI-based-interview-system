@@ -1,0 +1,247 @@
+/* ============================================
+   System Check Styles
+   ============================================ */
+
+.check-container {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 1fr);
+    gap: 16px;
+    align-items: start;
+}
+
+.video-section {
+    position: sticky;
+    top: 16px;
+}
+
+.video-wrapper {
+    position: relative;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #030916;
+    aspect-ratio: 4 / 3;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-lg);
+    max-height: 280px;
+}
+
+#videoPreview,
+#faceOverlay {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#faceOverlay {
+    position: absolute;
+    inset: 0;
+}
+
+.face-status-overlay {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(4, 10, 20, 0.6);
+    backdrop-filter: blur(10px);
+    padding: 6px 12px;
+    border-radius: var(--radius-pill);
+    font-size: 0.78rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.brightness-indicator,
+.status-section {
+    background: rgba(9, 20, 36, 0.7);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-md);
+}
+
+.brightness-indicator {
+    margin-top: 10px;
+    padding: 10px 14px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brightness-indicator .label,
+#brightnessText {
+    color: var(--text-secondary);
+    font-size: 0.78rem;
+}
+
+.brightness-bar,
+.mic-level-bar {
+    flex: 1;
+    height: 7px;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: var(--radius-pill);
+    overflow: hidden;
+}
+
+.brightness-level,
+.mic-level {
+    height: 100%;
+    width: 0%;
+    border-radius: inherit;
+}
+
+.brightness-level {
+    background: linear-gradient(90deg, var(--warning) 0%, var(--primary) 100%);
+}
+
+.mic-level {
+    background: linear-gradient(90deg, var(--accent) 0%, var(--success) 100%);
+}
+
+.status-section {
+    padding: 16px 18px;
+    border-radius: 18px;
+}
+
+.status-section h2 {
+    font-size: 1.05rem;
+    margin-bottom: 12px;
+    letter-spacing: -0.03em;
+}
+
+.check-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 14px;
+}
+
+.check-item {
+    display: flex;
+    align-items: center;
+    padding: 8px 12px;
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    gap: 10px;
+    transition: border-color 0.2s ease, background 0.2s ease;
+    font-size: 0.84rem;
+}
+
+.check-item.success {
+    border-color: rgba(76, 224, 179, 0.26);
+    background: rgba(76, 224, 179, 0.08);
+}
+
+.check-item.error,
+.check-item.failed {
+    border-color: rgba(255, 107, 123, 0.26);
+    background: rgba(255, 107, 123, 0.08);
+}
+
+.check-icon {
+    font-size: 0.88rem;
+    width: 22px;
+    display: flex;
+    justify-content: center;
+}
+
+.check-label {
+    flex: 1;
+    font-weight: 700;
+    font-size: 0.82rem;
+}
+
+.check-status {
+    font-size: 0.76rem;
+    color: var(--text-secondary);
+    text-align: right;
+}
+
+.mic-level-section {
+    margin: 12px 0;
+}
+
+.mic-level-section label {
+    display: block;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+    font-size: 0.82rem;
+}
+
+.action-buttons {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+}
+
+.action-buttons .btn {
+    padding: 8px 14px;
+    font-size: 0.84rem;
+}
+
+.playback-section {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border-color);
+}
+
+.playback-section h3 {
+    font-size: 0.92rem;
+    margin-bottom: 8px;
+}
+
+#practicePlayback {
+    width: 100%;
+    border-radius: 14px;
+    margin: 8px 0 10px;
+    border: 1px solid var(--border-color);
+}
+
+.continue-section {
+    margin-top: 16px;
+    text-align: center;
+    padding-top: 14px;
+    border-top: 1px solid var(--border-color);
+}
+
+.continue-section .btn {
+    font-size: 0.9rem;
+    padding: 10px 28px;
+}
+
+.continue-message {
+    margin-top: 8px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+@media (max-width: 960px) {
+    .check-container {
+        grid-template-columns: 1fr;
+    }
+
+    .video-section {
+        position: static;
+    }
+
+    .video-wrapper {
+        max-height: 240px;
+    }
+}
+
+@media (max-width: 768px) {
+    .brightness-indicator,
+    .status-section {
+        padding: 14px;
+        border-radius: 14px;
+    }
+
+    .brightness-indicator,
+    .check-item {
+        flex-wrap: wrap;
+    }
+
+    .check-status {
+        width: 100%;
+        text-align: left;
+        padding-left: 32px;
+    }
+}
